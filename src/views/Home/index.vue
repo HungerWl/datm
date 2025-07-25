@@ -6,6 +6,17 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import * as api from "@/api/user.js";
+
+const login = async () => {
+  const res = await api.userLogin({
+    username: "admin",
+    password: "123456",
+  });
+  console.log(res);
+};
+login();
+</script>
 
 <style lang="scss" scoped></style>

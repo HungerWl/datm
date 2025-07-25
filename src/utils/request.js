@@ -3,7 +3,11 @@ import { message } from "ant-design-vue";
 
 // 创建axios实例
 const service = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // 根据环境变量判断是否启用mock
+  baseURL:
+    import.meta.env.VITE_USE_MOCK === "true"
+      ? import.meta.env.VITE_MOCK_API_BASE_URL
+      : import.meta.env.VITE_API_BASE_URL,
   timeout: 10000,
   headers: {
     "Content-Type": "application/json;charset=utf-8",
@@ -67,20 +71,17 @@ service.interceptors.response.use(
   }
 );
 
-// 封装请求方法
-const request = {
-  get(url, params) {
-    return service.get(url, { params });
-  },
-  post(url, data) {
-    return service.post(url, data);
-  },
-  put(url, data) {
-    return service.put(url, data);
-  },
-  delete(url, data) {
-    return service.delete(url, { data });
-  },
-};
+export function get(config, url, params) {
+  return service({ ...config, url, method: "GET", params });
+}
 
-export default request;
+export function post(config, url, data) {
+  return service({ ...config, url, method: "POST", data });
+}
+export function put(config, url, data) {
+  return service({ ...config, url, method: "PUT", data });
+}
+
+export function del(config, url, data) {
+  return service({ ...config, url, method: "DELETE", data });
+}
