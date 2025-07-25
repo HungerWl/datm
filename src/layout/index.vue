@@ -1,0 +1,52 @@
+<template>
+  <a-layout style="min-height: 100vh; display: flex; flex-direction: column">
+    <LayoutHeader />
+    <a-layout>
+      <LayoutSider />
+      <a-layout style="padding: 0 24px 24px">
+        <a-breadcrumb style="margin: 16px 0">
+          <a-breadcrumb-item>Home</a-breadcrumb-item>
+          <a-breadcrumb-item>List</a-breadcrumb-item>
+          <a-breadcrumb-item>App</a-breadcrumb-item>
+        </a-breadcrumb>
+        <a-layout-content
+          :style="{
+            background: '#fff',
+            padding: '24px',
+            margin: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }"
+        >
+          <div style="flex: 1; overflow: auto">
+            <RouterView />
+          </div>
+        </a-layout-content>
+      </a-layout>
+    </a-layout>
+  </a-layout>
+</template>
+
+<script setup>
+import LayoutHeader from "./components/Header.vue";
+import LayoutSider from "./components/Sider.vue";
+</script>
+<style scoped>
+#components-layout-demo-top-side-2 .logo {
+  float: left;
+  width: 120px;
+  height: 31px;
+  margin: 16px 24px 16px 0;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.ant-row-rtl #components-layout-demo-top-side-2 .logo {
+  float: right;
+  margin: 16px 0 16px 24px;
+}
+
+.site-layout-background {
+  background: #fff;
+}
+</style>
